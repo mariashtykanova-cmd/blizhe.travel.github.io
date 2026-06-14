@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Москва - купить билеты и отель | БЛИЖЕ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F2E8D6;
+            font-family: 'Inter', sans-serif;
+            color: #2A2A2A;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 20px 0;
+            background: rgba(242,232,214,0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(107,138,115,0.2);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #204236;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: #E07A4E;
+        }
+
+        .back-link {
+            background: #E07A4E;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            background: #c55d32;
+        }
+
+        .hero {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #204236;
+        }
+
+        .hero p {
+            color: #6B8A73;
+            margin-top: 8px;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 40px;
+            padding: 32px;
+            margin: 20px 0 40px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #204236;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #A8BDA7;
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: #FEFCF8;
+        }
+
+        .transport-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .transport-btn {
+            flex: 1;
+            padding: 14px;
+            background: #F2E8D6;
+            border: 2px solid #A8BDA7;
+            border-radius: 60px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .transport-btn.active {
+            background: #E07A4E;
+            border-color: #E07A4E;
+            color: white;
+        }
+
+        .accommodation-buttons {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .accommodation-btn {
+            flex: 1;
+            padding: 14px;
+            background: #F2E8D6;
+            border: 2px solid #A8BDA7;
+            border-radius: 60px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .accommodation-btn.active {
+            background: #E07A4E;
+            border-color: #E07A4E;
+            color: white;
+        }
+
+        .options-section {
+            background: #FEFCF8;
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 30px;
+            border: 1px solid #A8BDA7;
+        }
+
+        .options-title {
+            font-size: 1.3rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #204236;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E07A4E;
+            display: inline-block;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #A8BDA7;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: #E07A4E;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .option-card.selected {
+            border-color: #E07A4E;
+            background: #FFF5EE;
+            box-shadow: 0 4px 12px rgba(224,122,78,0.2);
+        }
+
+        .option-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #204236;
+        }
+
+        .option-time {
+            font-size: 0.9rem;
+            color: #6B8A73;
+            margin: 8px 0;
+        }
+
+        .option-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #E07A4E;
+            margin-top: 10px;
+        }
+
+        .hotel-rating {
+            display: inline-block;
+            background: #204236;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        .hotel-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .hotel-feature {
+            background: #F2E8D6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #204236;
+        }
+
+        .train-types {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #A8BDA7;
+        }
+
+        .train-type {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .train-type:hover {
+            background: #F2E8D6;
+        }
+
+        .train-type.selected {
+            background: #F2E8D6;
+            color: #E07A4E;
+        }
+
+        .total-price {
+            background: #204236;
+            color: white;
+            padding: 24px;
+            border-radius: 32px;
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+
+        .total-price .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #E07A4E;
+        }
+
+        .book-btn {
+            background: #E07A4E;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            background: #A8BDA7;
+        }
+
+        .baggage-block {
+            margin-top: 30px;
+            padding: 20px;
+            background: #F2E8D6;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .baggage-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #204236;
+        }
+
+        .baggage-sub {
+            font-size: 0.85rem;
+            color: #6B8A73;
+        }
+
+        .baggage-price {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #E07A4E;
+        }
+
+        .baggage-btn {
+            background-color: #E07A4E;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .baggage-btn.added {
+            background-color: #204236;
+        }
+
+        .baggage-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .baggage-status {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #204236;
+            text-align: right;
+        }
+
+        /* Стили для активностей */
+        .activity-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #A8BDA7;
+        }
+
+        .activity-card:last-child {
+            border-bottom: none;
+        }
+
+        .activity-info {
+            flex: 2;
+        }
+
+        .activity-name {
+            font-weight: 700;
+            color: #204236;
+            font-size: 1rem;
+        }
+
+        .activity-desc {
+            font-size: 0.8rem;
+            color: #6B8A73;
+            margin-top: 4px;
+        }
+
+        .activity-price {
+            font-weight: 700;
+            color: #E07A4E;
+            min-width: 100px;
+        }
+
+        .add-activity-btn {
+            background: #E07A4E;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .add-activity-btn.added {
+            background: #204236;
+        }
+
+        .agency-fee {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #A8BDA7;
+            font-size: 0.9rem;
+            color: #A8BDA7;
+        }
+
+        @media (max-width: 760px) {
+            .hero h1 { font-size: 2rem; }
+            .form-row { flex-direction: column; }
+            .activity-card { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <a href="сайт.html" class="logo">БЛИЖЕ<span>.</span></a>
+        <a href="сайт.html" class="back-link">← На главную</a>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <div class="hero">
+            <h1>Москва - сердце России</h1>
+            <p>Выберите удобный способ добраться из Казани</p>
+        </div>
+
+        <div class="search-card">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Откуда</label>
+                    <input type="text" id="fromCity" value="Казань" readonly style="background:#F2E8D6;">
+                </div>
+                <div class="form-group">
+                    <label>Куда</label>
+                    <input type="text" id="toCity" value="Москва" readonly style="background:#F2E8D6;">
+                </div>
+                <div class="form-group">
+                    <label>Туда</label>
+                    <input type="date" id="departDate" value="2026-06-22">
+                </div>
+                <div class="form-group">
+                    <label>Обратно</label>
+                    <input type="date" id="returnDate" value="2026-06-28">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Взрослые (18+)</label>
+                    <input type="number" id="adults" value="2" min="1" max="10">
+                </div>
+                <div class="form-group">
+                    <label>Дети (0-17)</label>
+                    <input type="number" id="children" value="0" min="0" max="10">
+                </div>
+            </div>
+        </div>
+
+        <!-- Выбор транспорта -->
+        <div class="transport-buttons">
+            <div class="transport-btn active" data-transport="plane">Самолёт</div>
+            <div class="transport-btn" data-transport="train">Поезд</div>
+        </div>
+
+        <!-- Блок с вариантами для самолёта -->
+        <div id="planeOptions" class="options-section">
+            <div class="options-title">Выберите авиакомпанию - перелёт Казань → Москва (22 июня)</div>
+            <div class="options-grid" id="planeToMoscow"></div>
+            <div class="options-title" style="margin-top: 30px;">Выберите авиакомпанию - перелёт Москва → Казань (28 июня)</div>
+            <div class="options-grid" id="planeFromMoscow"></div>
+            
+            <!-- Блок добавления багажа -->
+            <div id="baggageBlock" class="baggage-block">
+                <div>
+                    <div class="baggage-title">🧳 Добавить багаж 23 кг</div>
+                    <div class="baggage-sub">На двоих (туда и обратно)</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="baggage-price">+4 000 ₽</div>
+                    <button id="addBaggageBtn" class="baggage-btn">Добавить багаж</button>
+                </div>
+            </div>
+            <div id="baggageStatus" class="baggage-status"></div>
+        </div>
+
+        <!-- Блок с вариантами для поезда -->
+        <div id="trainOptions" class="options-section" style="display: none;">
+            <div class="options-title">Выберите поезд - Казань → Москва (22 июня)</div>
+            <div id="trainToMoscow"></div>
+            <div class="options-title" style="margin-top: 30px;">Выберите поезд - Москва → Казань (28 июня)</div>
+            <div id="trainFromMoscow"></div>
+        </div>
+
+        <!-- Переключение между Отелями и Апартаментами -->
+        <div class="accommodation-buttons">
+            <div class="accommodation-btn active" data-accommodation="hotel">Отели</div>
+            <div class="accommodation-btn" data-accommodation="apartment">Апартаменты</div>
+        </div>
+
+        <!-- Блок выбора проживания (отели или апартаменты) -->
+        <div id="accommodationSection" class="options-section">
+            <div class="options-title" id="accommodationTitle">Отели Москвы</div>
+            <div class="options-grid" id="accommodationGrid"></div>
+        </div>
+
+        <!-- Блок активностей и достопримечательностей -->
+        <div class="options-section">
+            <div class="options-title">🏛️ Достопримечательности и активности Москвы</div>
+            <div id="activitiesList"></div>
+        </div>
+
+        <!-- Итоговая стоимость -->
+        <div class="total-price">
+            <p>Итоговая стоимость поездки</p>
+            <div class="price" id="totalPrice">0 ₽</div>
+            <p id="passengersInfo" style="margin-top: 8px; font-size: 0.9rem;">2 взрослых</p>
+            <p id="hotelInfo" style="margin-top: 4px; font-size: 0.85rem; color: #A8BDA7;"></p>
+            <p id="baggageInfo" style="margin-top: 4px; font-size: 0.85rem; color: #A8BDA7;"></p>
+            <p id="activitiesInfo" style="margin-top: 4px; font-size: 0.85rem; color: #A8BDA7;"></p>
+            <div class="agency-fee" id="agencyFeeInfo">* Наше турагентство делает надбавку 10% за организацию тура</div>
+            <button class="book-btn" id="bookBtn">Забронировать</button>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Данные по рейсам
+    const flightsToMoscow = [
+        { name: "Победа", time: "22:55 → 00:40 (прилёт 23 июня)", pricePerAdult: 4084, note: "1ч45м в пути, ручная кладь - 2 шт" },
+        { name: "Аэрофлот", time: "23:50 → 01:30 (прилёт 23 июня)", duration: "1ч 40м", pricePerAdult: 4734, note: "1ч40м в пути, ручная кладь - 2 шт" },
+        { name: "S7 Airlines", time: "20:45 → 22:25", pricePerAdult: 4999, note: "1ч40м в пути, ручная кладь - 2 шт" }
+    ];
+
+    const flightsFromMoscow = [
+        { name: "Победа", time: "08:00 → 09:50", duration: "1ч 50м", pricePerAdult: 4320, note: "1ч50м в пути, ручная кладь - 2 шт" },
+        { name: "Аэрофлот", time: "08:15 → 09:45", duration: "7ч 5м", pricePerAdult: 4734, note: "1ч 30м в пути, , ручная кладь - 2 шт" },
+        { name: "S7 Airlines", time: "18:25 → 20:00", pricePerAdult: 5903, note: "1ч 35м в пути, , ручная кладь - 2 шт" }
+    ];
+
+    // Данные по поездам
+    const trainsToMoscow = [
+        { name: "022Г Двухэтажный", departTime: "16:20", arriveTime: "04:50", duration: "12ч 30м", rating: 7.1,
+          classes: [{ type: "Сидячий", pricePerAdult: 2379 }, { type: "Плацкарт", pricePerAdult: 3491 }, { type: "Купе", pricePerAdult: 4955 }, { type: "СВ", pricePerAdult: 13353 }] },
+        { name: "023Г Двухэтажный (Фирменный)", departTime: "18:11", arriveTime: "06:20", duration: "12ч 9м", rating: 9.1,
+          classes: [{ type: "Купе", pricePerAdult: 5494 }, { type: "СВ", pricePerAdult: 17946 }] },
+        { name: "001Г Татарстан Премиум", departTime: "20:00", arriveTime: "07:10", duration: "11ч 10м", rating: 9.2,
+          classes: [{ type: "Купе", pricePerAdult: 7243 }, { type: "СВ", pricePerAdult: 21830 }, { type: "Люкс", pricePerAdult: 34170 }] }
+    ];
+
+    const trainsFromMoscow = [
+        { name: "130Х", departTime: "00:20", arriveTime: "13:27", duration: "13ч 7м", rating: 7.8,
+          classes: [{ type: "Сидячий", pricePerAdult: 2550 }, { type: "Плацкарт", pricePerAdult: 3594 }, { type: "Купе", pricePerAdult: 5441 }, { type: "СВ", pricePerAdult: 12978 }] },
+        { name: "128М", departTime: "19:16", arriveTime: "07:50", duration: "12ч 34м", rating: 7.0,
+          classes: [{ type: "Сидячий", pricePerAdult: 2550 }, { type: "Купе", pricePerAdult: 6341 }, { type: "СВ", pricePerAdult: 14916 }] },
+        { name: "002Й Татарстан Премиум", departTime: "20:40", arriveTime: "08:00", duration: "11ч 20м", rating: 9.2,
+          classes: [{ type: "Купе", pricePerAdult: 7643 }, { type: "СВ", pricePerAdult: 21249 }, { type: "Люкс", pricePerAdult: 35258 }] }
+    ];
+
+    // Отели
+    const hotels = [
+        { name: "Мандарин 4*", location: "3,8 км до центра", rating: 4.7, reviews: 9049, pricePerNight: 4210, image: "image/мандарин.jpg", features: ["Прачечная", "Красивый вид из окна", "Завтрак включён"] },
+        { name: "Внуково Вилладж 4*", location: "12,6 км до центра", rating: 4.7, reviews: 6190, pricePerNight: 5532, image: "image/внуково.jpg", features: ["Баня, сауна", "Завтрак включён"] },
+        { name: "Ревиваль 3*", location: "1 км до центра", rating: 4.5, reviews: 387, pricePerNight: 7574, image: "image/ревиваль.jpg", features: ["Спа-центр, баня", "Доставка еды в номер"] },
+        { name: "Бутик комнат 5*", location: "центр Москвы", rating: 5.0, reviews: 124, pricePerNight: 12500, image: "image/бутик.jpg", features: ["VIP сервис", "Завтрак включён"] }
+    ];
+
+    // Апартаменты
+    const apartments = [
+        { name: "Loftet Rooms", location: "м. Кожуховская, 6,6 км от центра", rating: 9.6, reviews: 146, pricePerNight: 4334, image: "image/рум.jpg", features: ["18 м²", "студия", "Бесконтактное заселение"] },
+        { name: "Центр Москвы у метро", location: "м. Чкаловская, 2,9 км от центра", rating: 9.8, reviews: 1700, pricePerNight: 6500, image: "image/центр.jpg", features: ["20 м²", "цокольный этаж", "ТОП 7"] },
+        { name: "Лисий Переполох", location: "м. Первомайская, 13 км от центра", rating: 9.8, reviews: 572, pricePerNight: 3348, image: "image/лис.jpg", features: ["15 м²", "1 комната", "до 2 гостей"] },
+        { name: "Knokey Глоракс", location: "Центр, м. Арбатская", rating: 9.4, reviews: 328, pricePerNight: 5200, image: "image/глоракс.jpg", features: ["23 м²","Премиум класс", "Смарт ТВ"] }
+    ];
+
+    // Активности и достопримечательности (цена за 1 взрослого)
+    const activitiesList = [
+        { name: "Московский Кремль (Оружейная палата)", desc: "Оружейная палата, Соборная площадь, царские храмы", price: 1500 },
+        { name: "Московский Кремль (соборы)", desc: "Посещение соборной площади и храмов Кремля", price: 1000 },
+        { name: "Красная площадь и Храм Василия Блаженного", desc: "Прогулка по Красной площади + вход в храм", price: 500 },
+        { name: "Третьяковская галерея", desc: "«Девочка с персиками», «Богатыри», «Аленушка»", price: 800 },
+        { name: "Музей Пушкина (ГМИИ)", desc: "Боттичелли, Дега, Пикассо, импрессионисты", price: 800 },
+        { name: "Музей русского импрессионизма", desc: "Серов, Коровин, Поленов, геометричное здание", price: 700 },
+        { name: "ММОМА (музей современного искусства)", desc: "12 000 арт-объектов, 6 площадок", price: 650 },
+        { name: "Большой театр (экскурсия)", desc: "История театра, квадрига Аполлона, зал", price: 2000 },
+        { name: "Океанариум Крокус Сити", desc: "3000 обитателей, 100 аквариумов", price: 3990 },
+        { name: "Аэротруба i-FLY", desc: "Безопасный полёт в трёх метрах над землёй", price: 2500 },
+        { name: "Прогулка на теплоходе по Москве-реке", desc: "Обзор города с воды: Кремль, Храм Христа Спасителя", price: 1200 },
+        { name: "Остров Мечты (парк развлечений)", desc: "33–49 аттракционов, 9 сказочных миров", price: 3100 }
+    ];
+
+    let selectedTransport = "plane";
+    let selectedFlightTo = "Победа";
+    let selectedFlightFrom = "Победа";
+    let selectedTrainTo = { train: trainsToMoscow[0], class: "Сидячий" };
+    let selectedTrainFrom = { train: trainsFromMoscow[0], class: "Сидячий" };
+    let selectedAccommodationType = "hotel";
+    let selectedHotel = null;
+    let selectedApartment = null;
+    
+    // Переменные для багажа
+    let baggageAdded = false;
+    const BAGGAGE_PRICE = 4000;
+
+    // Переменные для активностей
+    let selectedActivities = {}; // { "название": true }
+
+    // Надбавка турагентства 10%
+    const AGENCY_FEE_PERCENT = 0.10;
+
+    // Рендер проживания
+    function renderAccommodation() {
+        const container = document.getElementById('accommodationGrid');
+        const title = document.getElementById('accommodationTitle');
+        
+        if (selectedAccommodationType === "hotel") {
+            title.innerHTML = "🏨 Отели Москвы";
+            container.innerHTML = hotels.map(hotel => `
+                <div class="option-card ${selectedHotel === hotel.name ? 'selected' : ''}" data-hotel="${hotel.name}">
+                    <img src="${hotel.image}" class="hotel-image" alt="${hotel.name}" onerror="this.src='https://placehold.co/400x300/A8BDA7/204236?text=${encodeURIComponent(hotel.name)}'">
+                    <div class="option-title">${hotel.name}</div>
+                    <div class="option-time">📍 ${hotel.location}</div>
+                    <div class="option-time">⭐ ${hotel.rating} (${hotel.reviews} отзывов)</div>
+                    <div class="option-price">${hotel.pricePerNight.toLocaleString()} ₽ / ночь</div>
+                    <div class="hotel-features">
+                        ${hotel.features.slice(0,2).map(f => `<span class="hotel-feature">${f}</span>`).join('')}
+                    </div>
+                    <div class="hotel-rating">Осталось мало номеров</div>
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('[data-hotel]').forEach(el => {
+                el.addEventListener('click', () => {
+                    selectedHotel = el.dataset.hotel;
+                    selectedApartment = null;
+                    renderAccommodation();
+                    updateTotal();
+                });
+            });
+        } else {
+            title.innerHTML = "🏢 Апартаменты Москвы";
+            container.innerHTML = apartments.map(apt => `
+                <div class="option-card ${selectedApartment === apt.name ? 'selected' : ''}" data-apartment="${apt.name}">
+                    <img src="${apt.image}" class="hotel-image" alt="${apt.name}" onerror="this.src='https://placehold.co/400x300/A8BDA7/204236?text=${encodeURIComponent(apt.name)}'">
+                    <div class="option-title">${apt.name}</div>
+                    <div class="option-time">📍 ${apt.location}</div>
+                    <div class="option-time">⭐ ${apt.rating} (${apt.reviews} отзывов)</div>
+                    <div class="option-price">${apt.pricePerNight.toLocaleString()} ₽ / ночь</div>
+                    <div class="hotel-features">
+                        ${apt.features.slice(0,2).map(f => `<span class="hotel-feature">${f}</span>`).join('')}
+                    </div>
+                    <div class="hotel-rating">Превосходно</div>
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('[data-apartment]').forEach(el => {
+                el.addEventListener('click', () => {
+                    selectedApartment = el.dataset.apartment;
+                    selectedHotel = null;
+                    renderAccommodation();
+                    updateTotal();
+                });
+            });
+        }
+    }
+
+    // Рендер активностей
+    function renderActivities() {
+        const container = document.getElementById('activitiesList');
+        if (!container) return;
+        
+        container.innerHTML = activitiesList.map(activity => `
+            <div class="activity-card">
+                <div class="activity-info">
+                    <div class="activity-name">${activity.name}</div>
+                    <div class="activity-desc">${activity.desc}</div>
+                </div>
+                <div class="activity-price">${activity.price.toLocaleString()} ₽ / чел</div>
+                <button class="add-activity-btn ${selectedActivities[activity.name] ? 'added' : ''}" data-activity="${activity.name}">
+                    ${selectedActivities[activity.name] ? '✓ Добавлено' : '+ Добавить'}
+                </button>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('[data-activity]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const activityName = btn.dataset.activity;
+                if (selectedActivities[activityName]) {
+                    delete selectedActivities[activityName];
+                } else {
+                    selectedActivities[activityName] = true;
+                }
+                renderActivities();
+                updateTotal();
+            });
+        });
+    }
+
+    function getAccommodationPrice() {
+        if (selectedAccommodationType === "hotel" && selectedHotel) {
+            const hotel = hotels.find(h => h.name === selectedHotel);
+            return hotel ? hotel.pricePerNight : 0;
+        } else if (selectedAccommodationType === "apartment" && selectedApartment) {
+            const apt = apartments.find(a => a.name === selectedApartment);
+            return apt ? apt.pricePerNight : 0;
+        }
+        return 0;
+    }
+
+    function getFlightPrice(flightName, direction) {
+        const list = direction === 'to' ? flightsToMoscow : flightsFromMoscow;
+        const flight = list.find(f => f.name === flightName);
+        return flight ? flight.pricePerAdult : 9000;
+    }
+
+    function getTrainPrice(trainObj) {
+        const train = trainObj.train;
+        const classType = trainObj.class;
+        const classData = train.classes.find(c => c.type === classType);
+        return classData && classData.pricePerAdult ? classData.pricePerAdult : 0;
+    }
+
+    function getActivitiesTotal() {
+        let total = 0;
+        const adults = parseInt(document.getElementById('adults').value) || 0;
+        for (const activityName in selectedActivities) {
+            const activity = activitiesList.find(a => a.name === activityName);
+            if (activity) {
+                total += activity.price * adults;
+            }
+        }
+        return total;
+    }
+
+    function updateTotal() {
+        const adults = parseInt(document.getElementById('adults').value) || 0;
+        const children = parseInt(document.getElementById('children').value) || 0;
+        const childMultiplier = 0.7;
+        
+        // Билеты туда-обратно
+        let transportTotal = 0;
+        if (selectedTransport === 'plane') {
+            const priceTo = getFlightPrice(selectedFlightTo, 'to');
+            const priceFrom = getFlightPrice(selectedFlightFrom, 'from');
+            transportTotal = (priceTo * adults) + (priceTo * children * childMultiplier) +
+                            (priceFrom * adults) + (priceFrom * children * childMultiplier);
+        } else {
+            const priceTo = getTrainPrice(selectedTrainTo);
+            const priceFrom = getTrainPrice(selectedTrainFrom);
+            transportTotal = (priceTo * adults) + (priceTo * children * childMultiplier) +
+                            (priceFrom * adults) + (priceFrom * children * childMultiplier);
+        }
+        
+        // Проживание (6 ночей)
+        const nights = 6;
+        let accommodationTotal = 0;
+        let accommodationText = "";
+        if (selectedAccommodationType === "hotel" && selectedHotel) {
+            accommodationTotal = getAccommodationPrice() * nights;
+            accommodationText = `🏨 ${selectedHotel} · ${getAccommodationPrice().toLocaleString()} ₽/ночь × ${nights} ночей = ${accommodationTotal.toLocaleString()} ₽`;
+        } else if (selectedAccommodationType === "apartment" && selectedApartment) {
+            accommodationTotal = getAccommodationPrice() * nights;
+            accommodationText = `🏢 ${selectedApartment} · ${getAccommodationPrice().toLocaleString()} ₽/ночь × ${nights} ночей = ${accommodationTotal.toLocaleString()} ₽`;
+        }
+        
+        // Багаж (только для самолёта)
+        let baggageTotal = 0;
+        let baggageText = "";
+        if (selectedTransport === 'plane' && baggageAdded) {
+            baggageTotal = BAGGAGE_PRICE;
+            baggageText = "🧳 Багаж 23 кг (туда и обратно) · +4 000 ₽";
+        }
+        
+        // Активности
+        let activitiesTotal = getActivitiesTotal();
+        let activitiesText = "";
+        const activityNames = Object.keys(selectedActivities);
+        if (activityNames.length > 0) {
+            activitiesText = `🏛️ Активности: ${activityNames.length} шт · +${activitiesTotal.toLocaleString()} ₽`;
+        }
+        
+        // Честная стоимость (без надбавки агентства)
+        const honestTotal = transportTotal + accommodationTotal + baggageTotal + activitiesTotal;
+        
+        // Надбавка агентства 10%
+        const agencyFee = Math.round(honestTotal * AGENCY_FEE_PERCENT);
+        const finalTotal = honestTotal + agencyFee;
+        
+        document.getElementById('totalPrice').innerHTML = Math.round(finalTotal).toLocaleString() + ' ₽';
+        document.getElementById('passengersInfo').innerHTML = `${adults} взросл. ${children > 0 ? `, ${children} детей` : ''}`;
+        document.getElementById('hotelInfo').innerHTML = accommodationText || "🏠 Выберите отель или апартаменты";
+        document.getElementById('baggageInfo').innerHTML = baggageText;
+        document.getElementById('activitiesInfo').innerHTML = activitiesText;
+    }
+
+    // Рендер самолётов
+    function renderPlanes() {
+        const toContainer = document.getElementById('planeToMoscow');
+        const fromContainer = document.getElementById('planeFromMoscow');
+        
+        toContainer.innerHTML = flightsToMoscow.map(flight => `
+            <div class="option-card ${selectedFlightTo === flight.name ? 'selected' : ''}" data-flight-to="${flight.name}">
+                <div class="option-title">${flight.name}</div>
+                <div class="option-time">🕒 ${flight.time}</div>
+                <div class="option-price">${Math.round(flight.pricePerAdult).toLocaleString()} ₽ / взрослый</div>
+                <div style="font-size: 0.8rem; color: #6B8A73;">${flight.note}</div>
+            </div>
+        `).join('');
+        
+        fromContainer.innerHTML = flightsFromMoscow.map(flight => `
+            <div class="option-card ${selectedFlightFrom === flight.name ? 'selected' : ''}" data-flight-from="${flight.name}">
+                <div class="option-title">${flight.name}</div>
+                <div class="option-time">🕒 ${flight.time}</div>
+                <div class="option-price">${Math.round(flight.pricePerAdult).toLocaleString()} ₽ / взрослый</div>
+                <div style="font-size: 0.8rem; color: #6B8A73;">${flight.note}</div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('[data-flight-to]').forEach(el => {
+            el.addEventListener('click', () => { selectedFlightTo = el.dataset.flightTo; renderPlanes(); updateTotal(); });
+        });
+        document.querySelectorAll('[data-flight-from]').forEach(el => {
+            el.addEventListener('click', () => { selectedFlightFrom = el.dataset.flightFrom; renderPlanes(); updateTotal(); });
+        });
+    }
+
+    // Рендер поездов
+    function renderTrains() {
+        const toContainer = document.getElementById('trainToMoscow');
+        const fromContainer = document.getElementById('trainFromMoscow');
+        
+        toContainer.innerHTML = trainsToMoscow.map(train => `
+            <div class="option-card" data-train-to-name="${train.name}">
+                <div class="option-title">🚂 ${train.name}</div>
+                <div class="option-time">🕒 ${train.departTime} → ${train.arriveTime} (${train.duration})</div>
+                <div class="option-time">⭐ Рейтинг: ${train.rating}</div>
+                <div class="train-types">
+                    ${train.classes.map(cls => `
+                        <div class="train-type ${selectedTrainTo.train.name === train.name && selectedTrainTo.class === cls.type ? 'selected' : ''}" 
+                             data-train-to="${train.name}" data-class-to="${cls.type}">
+                            <span>${cls.type}</span>
+                            <span><strong>${Math.round(cls.pricePerAdult).toLocaleString()} ₽</strong></span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+        
+        fromContainer.innerHTML = trainsFromMoscow.map(train => `
+            <div class="option-card" data-train-from-name="${train.name}">
+                <div class="option-title">🚂 ${train.name}</div>
+                <div class="option-time">🕒 ${train.departTime} → ${train.arriveTime} (${train.duration})</div>
+                <div class="option-time">⭐ Рейтинг: ${train.rating}</div>
+                <div class="train-types">
+                    ${train.classes.map(cls => `
+                        <div class="train-type ${selectedTrainFrom.train.name === train.name && selectedTrainFrom.class === cls.type ? 'selected' : ''}" 
+                             data-train-from="${train.name}" data-class-from="${cls.type}">
+                            <span>${cls.type}</span>
+                            <span><strong>${Math.round(cls.pricePerAdult).toLocaleString()} ₽</strong></span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('[data-train-to]').forEach(el => {
+            el.addEventListener('click', () => {
+                selectedTrainTo = { train: trainsToMoscow.find(t => t.name === el.dataset.trainTo), class: el.dataset.classTo };
+                renderTrains();
+                updateTotal();
+            });
+        });
+        document.querySelectorAll('[data-train-from]').forEach(el => {
+            el.addEventListener('click', () => {
+                selectedTrainFrom = { train: trainsFromMoscow.find(t => t.name === el.dataset.trainFrom), class: el.dataset.classFrom };
+                renderTrains();
+                updateTotal();
+            });
+        });
+    }
+
+    // Переключение транспорта
+    document.querySelectorAll('.transport-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.transport-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedTransport = btn.dataset.transport;
+            if (selectedTransport === 'plane') {
+                document.getElementById('planeOptions').style.display = 'block';
+                document.getElementById('trainOptions').style.display = 'none';
+                renderPlanes();
+            } else {
+                document.getElementById('planeOptions').style.display = 'none';
+                document.getElementById('trainOptions').style.display = 'block';
+                // При переключении на поезд сбрасываем багаж
+                if (baggageAdded) {
+                    baggageAdded = false;
+                    const baggageBtn = document.getElementById('addBaggageBtn');
+                    if (baggageBtn) {
+                        baggageBtn.textContent = 'Добавить багаж';
+                        baggageBtn.classList.remove('added');
+                    }
+                    const baggageStatusDiv = document.getElementById('baggageStatus');
+                    if (baggageStatusDiv) baggageStatusDiv.innerHTML = '';
+                }
+                renderTrains();
+            }
+            updateTotal();
+        });
+    });
+
+    // Кнопка добавления багажа
+    const baggageBtn = document.getElementById('addBaggageBtn');
+    const baggageStatusDiv = document.getElementById('baggageStatus');
+    
+    if (baggageBtn) {
+        baggageBtn.addEventListener('click', () => {
+            baggageAdded = !baggageAdded;
+            if (baggageAdded) {
+                baggageBtn.textContent = 'Багаж добавлен ✓';
+                baggageBtn.classList.add('added');
+                baggageStatusDiv.innerHTML = '🧳 Багаж 23 кг включён в стоимость (туда и обратно, на двоих)';
+            } else {
+                baggageBtn.textContent = 'Добавить багаж';
+                baggageBtn.classList.remove('added');
+                baggageStatusDiv.innerHTML = '';
+            }
+            updateTotal();
+        });
+    }
+
+    // Переключение между отелями и апартаментами
+    document.querySelectorAll('.accommodation-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.accommodation-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedAccommodationType = btn.dataset.accommodation;
+            selectedHotel = null;
+            selectedApartment = null;
+            renderAccommodation();
+            updateTotal();
+        });
+    });
+
+    // Кнопка бронирования
+    document.getElementById('bookBtn').addEventListener('click', () => {
+        const adults = document.getElementById('adults').value;
+        const children = document.getElementById('children').value;
+        const departDate = document.getElementById('departDate').value;
+        const returnDate = document.getElementById('returnDate').value;
+        const total = document.getElementById('totalPrice').innerText;
+        
+        let accommodation = "";
+        if (selectedAccommodationType === "hotel" && selectedHotel) {
+            accommodation = `Отель: ${selectedHotel}`;
+        } else if (selectedAccommodationType === "apartment" && selectedApartment) {
+            accommodation = `Апартаменты: ${selectedApartment}`;
+        } else {
+            accommodation = "не выбрано";
+        }
+        
+        let transport = selectedTransport === 'plane' ? `Самолёт (${selectedFlightTo} → ${selectedFlightFrom})` : `Поезд`;
+        let baggage = baggageAdded ? " + багаж 23 кг" : " без багажа";
+        
+        let activitiesText = "";
+        const activityNames = Object.keys(selectedActivities);
+        if (activityNames.length > 0) {
+            activitiesText = `\n🏛️ Активности: ${activityNames.join(", ")}`;
+        }
+        
+        alert(`✅ Заявка отправлена!\n\n🗺️ Маршрут: Казань → Москва → Казань\n📅 Даты: ${departDate} → ${returnDate}\n🚗 Транспорт: ${transport}${baggage}\n👥 ${adults} взрослых, ${children} детей\n🏠 Проживание: ${accommodation}${activitiesText}\n💰 ${total}\n\n* В стоимость включена надбавка турагентства 10%\n\nНаш менеджер свяжется с вами для подтверждения бронирования.`);
+    });
+
+    // Слушатели изменений
+    document.getElementById('adults').addEventListener('input', updateTotal);
+    document.getElementById('children').addEventListener('input', updateTotal);
+    document.getElementById('departDate').addEventListener('change', updateTotal);
+    document.getElementById('returnDate').addEventListener('change', updateTotal);
+
+    // Инициализация
+    renderAccommodation();
+    renderPlanes();
+    renderActivities();
+    updateTotal();
+</script>
+</body>
+</html>

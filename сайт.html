@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>БЛИЖЕ - отдых ближе, чем ты думаешь</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F2E8D6;
+            font-family: 'Inter', sans-serif;
+            color: #2A2A2A;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3, .logo, .nav-links a, .hero__tagline, .section-title, .destination-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: #204236;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #E07A4E;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: #E07A4E;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background-color: #c55d32;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(224,122,78,0.25);
+        }
+
+        header {
+            padding: 20px 0;
+            background: rgba(242,232,214,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(107,138,115,0.2);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #204236;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #E07A4E;
+            font-weight: 900;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2A2A2A;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #E07A4E;
+        }
+
+        .hero {
+            padding: 70px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #F2E8D6 0%, #e9dfcb 100%);
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #204236;
+            margin-bottom: 16px;
+        }
+        .hero .hero__sub {
+            font-size: 1.4rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #6B8A73;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+        .hero-tag {
+            background: rgba(224,122,78,0.12);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #E07A4E;
+            margin-bottom: 20px;
+        }
+
+        .about {
+            padding: 80px 0;
+            background: #ffffffd9;
+            margin: 0 0 32px;
+        }
+        .about-grid {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 260px;
+        }
+        .about-text p {
+            font-size: 1.18rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .about-text .highlight {
+            color: #E07A4E;
+            font-weight: 600;
+        }
+        .about-icon {
+            flex: 0.5;
+            text-align: center;
+            background: #F2E8D6;
+            padding: 30px 20px;
+            border-radius: 60px;
+        }
+
+        .date-picker-section {
+            background: #FFFFFF;
+            border-radius: 40px;
+            padding: 32px;
+            margin: 40px auto 60px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #A8BDA7;
+            text-align: center;
+        }
+        .date-picker-section h3 {
+            font-size: 1.8rem;
+            color: #204236;
+            margin-bottom: 16px;
+        }
+        .date-range {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin: 28px 0 24px;
+        }
+        .date-input {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+        .date-input label {
+            font-weight: 600;
+            color: #6B8A73;
+        }
+        .date-input input {
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid #A8BDA7;
+            border-radius: 32px;
+            background: #FEFCF8;
+            font-family: 'Inter', sans-serif;
+        }
+        .date-submit {
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .destinations {
+            padding: 40px 0 80px;
+        }
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .destination-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .destination-card h3 {
+            padding: 16px 20px 8px;
+            font-size: 1.5rem;
+            color: #204236;
+        }
+        .destination-card p {
+            padding: 0 20px 20px;
+            color: #6B8A73;
+            font-weight: 500;
+        }
+
+        /* Стили для карточки поиска другого города */
+        .search-card {
+            background: linear-gradient(135deg, #F2E8D6 0%, #e9dfcb 100%);
+            border: 2px dashed #E07A4E;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+        }
+        .search-card:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(135deg, #FEFCF8 0%, #F2E8D6 100%);
+        }
+        .search-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        .search-card h3 {
+            color: #E07A4E;
+        }
+        .search-card p {
+            color: #6B8A73;
+        }
+
+        /* Модальное окно поиска города */
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(32, 66, 54, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .search-modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 40px;
+            padding: 32px;
+            text-align: center;
+            animation: modalFadeIn 0.3s ease;
+            position: relative;
+        }
+        .search-modal-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #204236;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .search-input-group {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+        .search-input-group input {
+            flex: 1;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #A8BDA7;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: 0.2s;
+        }
+        .search-input-group input:focus {
+            border-color: #E07A4E;
+        }
+        .search-modal-btn {
+            background: #E07A4E;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .search-modal-close {
+            margin-top: 16px;
+            color: #6B8A73;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .city-suggestions {
+            margin-top: 16px;
+            text-align: left;
+            border-top: 1px solid #A8BDA7;
+            padding-top: 16px;
+        }
+        .suggestion-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .suggestion-item:hover {
+            background: #F2E8D6;
+            color: #E07A4E;
+        }
+        .search-modal-close-x {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #6B8A73;
+            cursor: pointer;
+            transition: 0.2s;
+            line-height: 1;
+        }
+        .search-modal-close-x:hover {
+            color: #E07A4E;
+        }
+
+        footer {
+            background: #204236;
+            color: #F2E8D6;
+            padding: 48px 0 32px;
+            margin-top: 40px;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .footer-links {
+            display: flex;
+            gap: 40px;
+        }
+        .footer-links a {
+            color: #A8BDA7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .footer-links a:hover {
+            color: #E07A4E;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #A8BDA7;
+            border-top: 1px solid #6B8A73;
+            padding-top: 24px;
+        }
+
+        /* ========== СТИЛИ МОДАЛЬНОГО ОКНА АНКЕТЫ ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(32, 66, 54, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-content {
+            background: #FFFFFF;
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            border-radius: 40px;
+            padding: 32px 28px;
+            position: relative;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3);
+            animation: modalFadeIn 0.3s ease;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #6B8A73;
+            cursor: pointer;
+            transition: 0.2s;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            color: #E07A4E;
+        }
+        .modal-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #204236;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        .modal-content .sub {
+            color: #6B8A73;
+            margin-bottom: 28px;
+            border-left: 4px solid #E07A4E;
+            padding-left: 16px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #204236;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #A8BDA7;
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: #FEFCF8;
+            transition: 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #E07A4E;
+            box-shadow: 0 0 0 3px rgba(224,122,78,0.2);
+        }
+        .modal-btn {
+            background: #E07A4E;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+        .modal-btn:hover {
+            background: #c55d32;
+            transform: translateY(-2px);
+        }
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: #F2E8D6;
+            border-radius: 10px;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #E07A4E;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 760px) {
+            .hero h1 { font-size: 2.6rem; }
+            .section-title { font-size: 1.8rem; }
+            .date-range { flex-direction: column; align-items: stretch; }
+            .nav-links { gap: 20px; }
+            .header-flex { flex-direction: column; }
+            .date-submit { justify-content: center; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <a href="#" class="logo">БЛИЖЕ<span>.</span></a>
+        <div class="nav-links">
+            <a href="#about">О бренде</a>
+            <a href="#dates">Когда поехать</a>
+            <a href="#destinations">Направления</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-tag">отдых ближе, чем ты думаешь</div>
+            <h1>Путешествуй по России<br>с открытым сердцем</h1>
+            <div class="hero__sub">Живые эмоции, локальный колорит, природа - от Калининграда до Камчатки</div>
+            <a href="#destinations" class="btn-primary" style="margin-top: 12px;">Выбрать маршрут →</a>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ О БРЕНДЕ -->
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title">О бренде</h2>
+                <p><span class="highlight">«БЛИЖЕ»</span> - бренд, который помогает составлять персонализированные туры под личные потребности каждого по всей России. Мы показываем, что настоящий отдых начинается там, где вы чувствуете ритм страны: от старинных кремлей до диких гор Алтая.</p>
+                <p>Натуральные тона природы, тёплый землистый фон и энергичный акцент заката - палитра наших маршрутов. Снимаем стресс, дарим воспоминания даже в коротких поездках.</p>
+                <button id="openModalBtn" class="btn-primary" style="margin-top: 20px; display: inline-block; border: none; cursor: pointer;">
+                     Составить полностью персонализированный тур
+                </button>
+            </div>
+           <div class="about-icon">
+                <img src="image/лого.jpg" alt="Логотип БЛИЖЕ" style="max-width: 280px; width: 100%; border-radius: 20px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК ВЫБОРА ДАТ -->
+    <div class="container" id="dates">
+        <div class="date-picker-section">
+            <h3> Планируйте поездку легко</h3>
+            <p style="margin-bottom: 8px;">Выберите даты, и мы предложим лучшие варианты под ваш график</p>
+            <div class="date-range">
+                <div class="date-input">
+                    <label>🗓️ С какого числа</label>
+                    <input type="date" id="startDate" value="2026-07-10">
+                </div>
+                <div class="date-input">
+                    <label>📅 По какое число</label>
+                    <input type="date" id="endDate" value="2026-07-20">
+                </div>
+                <div class="date-submit">
+                    <button class="btn-primary" id="submitDates">Подобрать маршрут</button>
+                </div>
+            </div>
+            <div id="dateFeedback" style="margin-top: 20px; font-size: 0.9rem; color: #E07A4E; font-weight: 500;"></div>
+        </div>
+    </div>
+
+    <!-- 11 НАПРАВЛЕНИЙ (10 городов + карточка "Другой город") -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2 class="section-title">Идеи для вас</h2>
+            <p style="margin-bottom: 16px;">Нажмите на карточку, чтобы узнать детали по городу или выбрать свой вариант.</p>
+            <div class="destinations-grid" id="destinationsGrid"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">БЛИЖЕ</div>
+            <div class="footer-links">
+                <a href="#">О компании</a>
+                <a href="#">Контакты</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 «БЛИЖЕ» - отдых ближе, чем ты думаешь. Живые кадры, локальный колорит, Россия в твоём ритме.
+        </div>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО АНКЕТЫ -->
+<div id="anketaModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2>Создадим идеальный тур под вас</h2>
+        <div class="sub">Ответьте на несколько вопросов - и мы подберём маршрут, который подходит именно вам</div>
+        
+        <form id="anketaForm">
+            <div class="form-group">
+                <label>📍 В какой город или регион хотите поехать?</label>
+                <input type="text" placeholder="Например: Карелия, Алтай, Санкт-Петербург, Дагестан..." required>
+            </div>
+            <div class="form-group">
+                <label>Где предпочитаете жить?</label>
+                <select>
+                    <option value="">Выберите вариант</option>
+                    <option>Отель</option>
+                    <option>Гостевой дом</option>
+                    <option>Глэмпинг / палатки</option>
+                    <option>Квартира / апартаменты</option>
+                    <option>База отдыха</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Какие достопримечательности и активности хотите посетить?</label>
+                <textarea rows="2" placeholder="Музеи, природные парки, старинные крепости, водопады, горные перевалы..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Предполагаемые даты поездки</label>
+                <input type="text" placeholder="Например: с 10 по 20 августа 2026">
+            </div>
+            <div class="form-group">
+                <label>Количество путешественников</label>
+                <input type="text" placeholder="1, 2, семья с детьми, компания...">
+            </div>
+            <div class="form-group">
+                <label>Как с вами связаться? (телефон или email)</label>
+                <input type="text" placeholder="+7 ___ или name@mail.ru" required>
+            </div>
+            <button type="submit" class="modal-btn">✉️ Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПОИСКА ГОРОДА -->
+<div id="citySearchModal" class="search-modal">
+    <div class="search-modal-content">
+        <span class="search-modal-close-x">&times;</span>
+        <h3>🌍 Куда хотите поехать?</h3>
+        <p style="color: #6B8A73;">Введите название города или региона</p>
+        <div class="search-input-group">
+            <input type="text" id="citySearchInput" placeholder="Например: Владивосток, Байкал, Псков...">
+            <button id="searchCityBtn" class="search-modal-btn">Найти</button>
+        </div>
+        <div id="searchSuggestions" class="city-suggestions"></div>
+        <div class="search-modal-close" id="closeSearchModalBtn">✖️ Закрыть</div>
+    </div>
+</div>
+
+<script>
+    // ========== МОДАЛЬНОЕ ОКНО АНКЕТЫ ==========
+    const modal = document.getElementById('anketaModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeSpan = document.querySelector('.modal-close');
+
+    if (openBtn) {
+        openBtn.onclick = function() {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    if (closeSpan) {
+        closeSpan.onclick = closeModal;
+    }
+
+    window.onclick = function(event) {
+        if (event.target === modal) closeModal();
+        if (event.target === citySearchModal) closeCitySearchModal();
+    }
+
+    const anketaForm = document.getElementById('anketaForm');
+    if (anketaForm) {
+        anketaForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert(' Спасибо! Ваши пожелания получены. Наш тур-консультант свяжется с вами в ближайшее время и составит персонализированный маршрут.');
+            anketaForm.reset();
+            closeModal();
+        });
+    }
+
+    // ========== НАПРАВЛЕНИЯ (10 городов + карточка поиска) ==========
+    // Используем ваши локальные фотографии из папки image/
+    // Для каждого города нужно положить фото в папку image с названием: москва.jpg, санкт-петербург.jpg, казань.jpg, сочи.jpg, золотое-кольцо.jpg, калининград.jpg, алтай.jpg, карелия.jpg, дагестан.jpg, мурманск.jpg
+    const destinationsList = [
+        { name: "Москва", desc: "Кремль, огни мегаполиса и уютные дворики", img: "image/москва.jpg" },
+        { name: "Санкт-Петербург", desc: "Белые ночи, каналы и имперский размах", img: "image/спб.jpg" },
+        { name: "Казань", desc: "Слияние культур и современный кремль", img: "image/казань.jpg" },
+        { name: "Сочи", desc: "Море, горы и субтропики", img: "image/сочи.jpg" },
+        { name: "Золотое кольцо", desc: "Древние города, купола и традиции", img: "image/золотое_кольцо.jpg" },
+        { name: "Калининград", desc: "Европейский шарм, янтарное побережье", img: "image/калининград.jpg" },
+        { name: "Алтай", desc: "Горные озёра, мощь природы и чистый воздух", img: "image/алтай.jpg" },
+        { name: "Карелия", desc: "Лабиринты скал, водопады и тайга", img: "image/карелия.jpg" },
+        { name: "Дагестан", desc: "Гостеприимство, Сулакский каньон и аулы", img: "image/дагестан.jpg" },
+        { name: "Мурманск", desc: "Северное сияние, Териберка и Баренцево море", img: "image/мурманск.jpg" }
+    ];
+
+    function renderDestinations() {
+        const grid = document.getElementById('destinationsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        
+        // Добавляем 10 городов
+        destinationsList.forEach(dest => {
+            const card = document.createElement('div');
+            card.className = 'destination-card';
+                        card.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (dest.name === "Москва") {
+                    window.location.href = "moscow.html";
+                } else {
+                    alert(`«${dest.name}» - один из наших любимых маршрутов!`);
+                }
+            });
+            const img = document.createElement('img');
+            img.src = dest.img;
+            img.alt = dest.name;
+            img.className = 'card-img';
+            img.loading = 'lazy';
+            // Обработчик ошибки загрузки изображения - покажем заглушку
+            img.onerror = function() {
+                this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"%3E%3Crect width="600" height="450" fill="%23A8BDA7"/%3E%3Ctext x="300" y="225" font-size="24" text-anchor="middle" fill="%23204236"%3E' + dest.name + '%3C/text%3E%3C/svg%3E';
+            };
+            const title = document.createElement('h3');
+            title.innerText = dest.name;
+            const description = document.createElement('p');
+            description.innerText = dest.desc;
+            card.appendChild(img);
+            card.appendChild(title);
+            card.appendChild(description);
+            grid.appendChild(card);
+        });
+        
+            // Добавляем 11-ю карточку "Другой город" с поиском (лупа в стиле бренда)
+        const searchCard = document.createElement('div');
+        searchCard.className = 'destination-card search-card';
+        searchCard.innerHTML = `
+            <div style="padding: 40px 20px; display: flex; flex-direction: column; align-items: center;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+                    <circle cx="28" cy="28" r="20" stroke="#E07A4E" stroke-width="3.5" fill="none"/>
+                    <line x1="42" y1="42" x2="56" y2="56" stroke="#E07A4E" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="28" cy="28" r="8" fill="#E07A4E"/>
+                    <circle cx="28" cy="28" r="3" fill="#F2E8D6"/>
+                </svg>
+                <h3 style="color: #E07A4E;">Другой город</h3>
+                <p style="color: #6B8A73;">Найдите идеальное направление для вас</p>
+                <div style="margin-top: 16px; font-size: 0.85rem; color: #204236;">✦ нажмите, чтобы выбрать ✦</div>
+            </div>
+        `;
+        searchCard.addEventListener('click', (e) => {
+            e.preventDefault();
+            openCitySearchModal();
+        });
+        grid.appendChild(searchCard);
+    }
+
+    // ========== МОДАЛЬНОЕ ОКНО ПОИСКА ГОРОДА ==========
+    const citySearchModal = document.getElementById('citySearchModal');
+    const searchInput = document.getElementById('citySearchInput');
+    const searchBtn = document.getElementById('searchCityBtn');
+    const suggestionsDiv = document.getElementById('searchSuggestions');
+    const closeSearchX = document.querySelector('.search-modal-close-x');
+    const closeSearchBtn = document.getElementById('closeSearchModalBtn');
+
+    function openCitySearchModal() {
+        if (citySearchModal) {
+            citySearchModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            if (searchInput) searchInput.focus();
+        }
+    }
+
+    function closeCitySearchModal() {
+        if (citySearchModal) {
+            citySearchModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        if (suggestionsDiv) suggestionsDiv.innerHTML = '';
+        if (searchInput) searchInput.value = '';
+    }
+
+    if (closeSearchX) closeSearchX.onclick = closeCitySearchModal;
+    if (closeSearchBtn) closeSearchBtn.onclick = closeCitySearchModal;
+
+    function searchCity() {
+        const query = searchInput.value.trim();
+        if (!query) {
+            suggestionsDiv.innerHTML = '<p style="color: #E07A4E;">Введите название города</p>';
+            return;
+        }
+        suggestionsDiv.innerHTML = `
+            <p style="font-weight: 600; margin-bottom: 12px;">🔍 Результаты по запросу «${query}»:</p>
+            <div class="suggestion-item" data-city="${query}">📍 ${query}</div>
+            <div class="suggestion-item" data-city="Москва и область">📍 Москва и область</div>
+            <div class="suggestion-item" data-city="Санкт-Петербург и Ленобласть">📍 Санкт-Петербург и Ленобласть</div>
+            <div class="suggestion-item" data-city="Байкал">📍 Байкал (Иркутск, Улан-Удэ)</div>
+            <div class="suggestion-item" data-city="Крым">📍 Крым (Севастополь, Ялта)</div>
+            <div class="suggestion-item" data-city="Камчатка">📍 Камчатка (вулканы, природа)</div>
+            <div class="suggestion-item" data-city="Нижний Новгород">📍 Нижний Новгород</div>
+            <div class="suggestion-item" data-city="Екатеринбург">📍 Екатеринбург</div>
+            <div class="suggestion-item" data-city="Новосибирск">📍 Новосибирск</div>
+            <div class="suggestion-item" data-city="Ростов-на-Дону">📍 Ростов-на-Дону</div>
+        `;
+        document.querySelectorAll('.suggestion-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const city = this.getAttribute('data-city');
+                alert(`Отлично! «${city}» - мы подготовим для вас персонализированный тур. Наш менеджер свяжется с вами.`);
+                closeCitySearchModal();
+            });
+        });
+    }
+
+    if (searchBtn) searchBtn.onclick = searchCity;
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchCity();
+        });
+    }
+
+    // ========== ДАТЫ ==========
+    const submitBtn = document.getElementById('submitDates');
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+    const feedbackDiv = document.getElementById('dateFeedback');
+
+    function validateAndShowDates() {
+        const startVal = startDateInput.value;
+        const endVal = endDateInput.value;
+        if (!startVal || !endVal) {
+            feedbackDiv.innerHTML = '⚠️ Пожалуйста, укажите обе даты.';
+            return;
+        }
+        const startDateObj = new Date(startVal);
+        const endDateObj = new Date(endVal);
+        if (startDateObj > endDateObj) {
+            feedbackDiv.innerHTML = ' Дата начала не может быть позже даты окончания.';
+            return;
+        }
+        const diffDays = Math.ceil((endDateObj - startDateObj) / (1000 * 60 * 60 * 24));
+        const options = { day: 'numeric', month: 'long' };
+        const formattedStart = startDateObj.toLocaleDateString('ru-RU', options);
+        const formattedEnd = endDateObj.toLocaleDateString('ru-RU', options);
+        feedbackDiv.innerHTML = ` Отлично! Поездка с ${formattedStart} по ${formattedEnd} (${diffDays+1} ночей). Подберём лучшие маршруты! `;
+    }
+
+    if (submitBtn) submitBtn.addEventListener('click', validateAndShowDates);
+
+    // ========== ЗАГРУЗКА СТРАНИЦЫ ==========
+    window.addEventListener('DOMContentLoaded', () => {
+        renderDestinations();
+        if(feedbackDiv) feedbackDiv.innerHTML = '📅 Укажите даты и мы предложим маршруты специально для вас';
+    });
+</script>
+</body>
+</html>
